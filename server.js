@@ -1,43 +1,50 @@
-require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-const { OpenAI } = require('openai');
+require("dotenv").config();
+
+console.log("API Key:", process.env.GEMINI_API_KEY);
+
+const express = require("express");
+const cors = require("cors");
+const { GoogleGenAI } = require("@google/genai");
 
 const app = express();
 
-// Middleware
 app.use(cors());
 app.use(express.json());
-app.use(express.static('public'));
+app.use(express.static("public"));
 
-// Initialize OpenAI client
-// Ensure your .env file has: OPENAI_API_KEY=sk-...
-const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
 });
 
-// Chat endpoint
 app.post("/chat", async (req, res) => {
-    try {
-        const { message } = req.body;
+  try {
+    const { message } = req.body;
 
-        if (!message) {
-            return res.status(400).json({ reply: "Message is required" });
-        }
-
-        const completion = await openai.chat.completions.create({
-            model: "gpt-4o-mini", // Or "gpt-3.5-turbo"
-            messages: [{ role: "user", content: message }],
-        });
-
-        res.json({ reply: completion.choices[0].message.content });
-    } catch (error) {
-        console.error("OpenAI API Error:", error.message);
-        res.status(500).json({ reply: "Error connecting to OpenAI. Please check your API key and balance." });
+    if (!message) {
+      return res.status(400).json({
+        reply: "Please enter a message.",
+      });
     }
+
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: message,
+    });
+
+    res.json({
+      reply: response.text,
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      reply: "Something went wrong!",
+    });
+  }
 });
 
 const PORT = 3000;
+
 app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Server running at http://localhost:${PORT}`);
 });
