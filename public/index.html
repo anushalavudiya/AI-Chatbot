@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maya — AI Chatbot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="chat-window">
+
+    <div class="chat-header">
+      <div class="avatar">M</div>
+      <div class="header-info">
+        <span class="bot-name">Maya</span>
+        <span class="bot-status">Online</span>
+      </div>
+    </div>
+
+    <div class="chat-feed" id="chatFeed">
+      <div class="message-row bot-row">
+        <div class="small-avatar">M</div>
+        <div class="bubble bot-bubble">
+          Hi! I'm Maya 👋 How can I help you today?
+        </div>
+      </div>
+    </div>
+
+    <div class="input-bar">
+      <textarea
+        id="userInput"
+        class="chat-input"
+        placeholder="Type a message..."
+        rows="1"
+      ></textarea>
+      <button class="send-btn" onclick="sendMessage()">↑</button>
+    </div>
+
+    <p class="hint">Enter to send · Shift+Enter for new line</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
